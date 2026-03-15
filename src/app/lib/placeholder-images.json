@@ -1,0 +1,29 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "forest-ambience",
+      "description": "A tranquil deep forest with sunlight filtering through leaves",
+      "imageUrl": "https://picsum.photos/seed/forest/1200/600",
+      "imageHint": "forest woodland"
+    },
+    {
+      "id": "ocean-ambience",
+      "description": "Calm ocean waves at sunset",
+      "imageUrl": "https://picsum.photos/seed/ocean/1200/600",
+      "imageHint": "ocean waves"
+    },
+    {
+      "id": "mountain-ambience",
+      "description": "Serene misty mountain peaks",
+      "imageUrl": "https://picsum.photos/seed/mountain/1200/600",
+      "imageHint": "mountain peaks"
+    },
+    {
+      "id": "journal-hero",
+      "description": "A minimalist desk with a journal and a plant",
+      "imageUrl": "https://picsum.photos/seed/journal/1200/600",
+      "imageHint": "minimalist journal"
+    }
+  ]
+}

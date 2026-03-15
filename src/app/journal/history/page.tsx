@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { getJournalEntries, JournalEntry, deleteJournalEntry } from "@/lib/journal";
 import { Search, Trees, Waves, Mountain, Calendar, Trash2, ChevronRight, Filter } from "lucide-react";
 import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -148,8 +148,4 @@ export default function JournalHistory() {
       </main>
     </>
   );
-}
-
-function cn(...classes: string[]) {
-  return classes.filter(Boolean).join(" ");
 }

@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'InsightJournal AI | Nature-Infused Introspection',
-  description: 'A serene space for daily reflection and AI-powered mental insights.',
+  title: 'InsightJournal | Reflect in Nature\'s Rhythm',
+  description: 'A serene sanctuary for your daily reflections and mental clarity.',
 };
 
 export default function RootLayout({

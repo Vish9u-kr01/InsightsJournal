@@ -5,10 +5,9 @@ import { Navigation } from "@/components/Navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getJournalEntries, JournalEntry } from "@/lib/journal";
-import { PenLine, History, Sparkles, Trees, Waves, Mountain, Quote } from "lucide-react";
+import { PenLine, History, Sparkles, Flame, ChevronRight, Quote } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Badge } from "@/components/ui/badge";
 
 export default function Dashboard() {
   const [entries, setEntries] = useState<JournalEntry[]>([]);
@@ -22,70 +21,97 @@ export default function Dashboard() {
   if (!mounted) return null;
 
   const latestEntry = entries[0];
-  const heroImage = PlaceHolderImages.find(img => img.id === 'journal-hero');
 
   return (
     <>
       <Navigation />
-      <main className="flex-1 max-w-5xl mx-auto w-full p-6 space-y-8 animate-in fade-in duration-500">
-        <section className="relative h-[300px] rounded-3xl overflow-hidden shadow-xl border bg-card">
-          <Image
-            src={heroImage?.imageUrl || "https://picsum.photos/seed/journal/1200/600"}
-            alt="InsightJournal"
-            fill
-            className="object-cover opacity-80"
-            priority
-            data-ai-hint="minimalist journal"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-          <div className="absolute bottom-0 left-0 p-8 text-primary-foreground">
-            <h1 className="text-4xl md:text-5xl font-bold font-headline mb-2">Welcome to InsightJournal.</h1>
-            <p className="text-lg opacity-90 max-w-lg">Your sanctuary for quiet reflection and personal growth.</p>
+      <main className="flex-1 max-w-6xl mx-auto w-full p-6 space-y-16 animate-fade-in py-12">
+        <section className="text-center space-y-8 py-12">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-bold animate-pulse">
+            <Badge variant="default" className="bg-primary hover:bg-primary h-5 px-1.5 text-[10px]">NEW</Badge>
+            Experience the Future of Reflection
+          </div>
+          
+          <div className="space-y-4">
+            <div className="flex justify-center mb-6">
+              <div className="p-4 rounded-3xl bg-primary shadow-2xl shadow-primary/40">
+                <Flame className="w-16 h-16 text-white" />
+              </div>
+            </div>
+            <h1 className="text-6xl md:text-8xl font-black font-headline tracking-tighter leading-none">
+              Insight<span className="text-gradient">Journal</span>
+            </h1>
+            <p className="text-primary text-xl md:text-2xl font-bold tracking-[0.2em] uppercase">
+              The AI that actually hears you.
+            </p>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-medium">
+              Transform your daily noise into clarity. We analyze, summarize, and map your emotional journey so you don't have to.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4 pt-4">
+            <Link href="/journal/new">
+              <Button size="lg" className="h-14 px-10 rounded-2xl text-lg font-bold bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 gap-3">
+                <PenLine className="w-6 h-6" /> Start Writing
+              </Button>
+            </Link>
+            <Link href="/journal/history">
+              <Button size="lg" variant="outline" className="h-14 px-10 rounded-2xl text-lg font-bold border-white/10 hover:bg-white/5 gap-3">
+                View Timeline <ChevronRight className="w-6 h-6" />
+              </Button>
+            </Link>
           </div>
         </section>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          <Card className="md:col-span-2 shadow-sm border-primary/10 hover:shadow-md transition-shadow">
+        <div className="grid md:grid-cols-3 gap-8">
+          <Card className="md:col-span-2 glass-card hover:border-primary/30 transition-all group">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="font-headline text-2xl">Recent Reflection</CardTitle>
-                  <CardDescription>Your last journey into mindfulness</CardDescription>
+                  <CardTitle className="font-headline text-3xl font-extrabold flex items-center gap-3">
+                    <Quote className="w-6 h-6 text-primary" /> Recent Chapter
+                  </CardTitle>
+                  <CardDescription className="text-muted-foreground font-medium">Your last deep reflection</CardDescription>
                 </div>
-                {latestEntry?.ambience === 'forest' && <Trees className="w-8 h-8 text-accent" />}
-                {latestEntry?.ambience === 'ocean' && <Waves className="w-8 h-8 text-primary" />}
-                {latestEntry?.ambience === 'mountain' && <Mountain className="w-8 h-8 text-muted-foreground" />}
+                <div className="p-3 rounded-2xl bg-primary/10 text-primary">
+                  <Sparkles className="w-6 h-6" />
+                </div>
               </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-6">
               {latestEntry ? (
-                <div className="space-y-4">
-                  <p className="text-lg italic text-muted-foreground line-clamp-3">
-                    &quot;{latestEntry.content}&quot;
+                <div className="space-y-6">
+                  <p className="text-xl md:text-2xl font-medium text-white/90 leading-relaxed italic">
+                    "{latestEntry.content}"
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {latestEntry.aiAnalysis?.keywords.map((kw, i) => (
-                      <span key={i} className="px-2 py-1 bg-accent/10 text-accent text-xs rounded-full font-medium">#{kw}</span>
+                      <Badge key={i} variant="secondary" className="bg-white/5 hover:bg-white/10 text-primary-foreground border-white/5 py-1 px-3">
+                        #{kw}
+                      </Badge>
                     ))}
                   </div>
-                  <div className="pt-4 flex items-center justify-between border-t">
-                    <span className="text-sm text-muted-foreground">
-                      Captured on {new Date(latestEntry.date).toLocaleDateString(undefined, { dateStyle: 'long' })}
-                    </span>
+                  <div className="pt-6 flex items-center justify-between border-t border-white/5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent" />
+                      <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">
+                        {new Date(latestEntry.date).toLocaleDateString(undefined, { dateStyle: 'long' })}
+                      </span>
+                    </div>
                     <Link href="/journal/history">
-                      <Button variant="ghost" size="sm" className="gap-2">
-                        Read More <History className="w-4 h-4" />
+                      <Button variant="ghost" className="gap-2 font-bold hover:text-primary transition-colors">
+                        View Full History <ChevronRight className="w-4 h-4" />
                       </Button>
                     </Link>
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-12 space-y-4">
-                  <Quote className="w-12 h-12 text-muted/30 mx-auto" />
-                  <p className="text-muted-foreground">The pages are waiting for your first story.</p>
+                <div className="text-center py-20 space-y-6 border-2 border-dashed border-white/5 rounded-3xl">
+                  <Quote className="w-16 h-16 text-white/10 mx-auto" />
+                  <p className="text-muted-foreground font-medium text-xl">The pages of your legacy are waiting.</p>
                   <Link href="/journal/new">
-                    <Button variant="outline" className="gap-2">
-                      Begin Journey <PenLine className="w-4 h-4" />
+                    <Button variant="outline" className="rounded-xl font-bold border-primary/20 text-primary hover:bg-primary/10">
+                      Write Your First Entry
                     </Button>
                   </Link>
                 </div>
@@ -93,25 +119,25 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="shadow-sm border-primary/10 hover:shadow-md transition-shadow">
+          <Card className="glass-card flex flex-col justify-between hover:border-accent/30 transition-all">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Quick Actions</CardTitle>
+              <CardTitle className="font-headline text-3xl font-extrabold">Insights</CardTitle>
+              <CardDescription className="text-muted-foreground">What your mind says.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <Link href="/journal/new" className="block">
-                <Button className="w-full justify-start h-14 text-lg gap-4" variant="default">
-                  <PenLine className="w-6 h-6" /> Write Entry
-                </Button>
+            <CardContent className="space-y-4">
+              <Link href="/journal/insights" className="block group">
+                <div className="p-6 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 border border-white/5 group-hover:border-primary/40 transition-all">
+                  <Sparkles className="w-8 h-8 text-primary mb-4" />
+                  <h4 className="text-xl font-bold text-white mb-2">Mental Map</h4>
+                  <p className="text-sm text-muted-foreground">Visualize your recurring emotional landscapes.</p>
+                </div>
               </Link>
-              <Link href="/journal/history" className="block">
-                <Button className="w-full justify-start h-14 text-lg gap-4" variant="secondary">
-                  <History className="w-6 h-6" /> Browse History
-                </Button>
-              </Link>
-              <Link href="/journal/insights" className="block">
-                <Button className="w-full justify-start h-14 text-lg gap-4" variant="outline">
-                  <Sparkles className="w-6 h-6 text-accent" /> View Insights
-                </Button>
+              <Link href="/journal/history" className="block group">
+                <div className="p-6 rounded-3xl bg-white/5 border border-white/5 group-hover:border-white/20 transition-all">
+                  <History className="w-8 h-8 text-white/60 mb-4" />
+                  <h4 className="text-xl font-bold text-white mb-2">Deep Archive</h4>
+                  <p className="text-sm text-muted-foreground">Search through every thought you've ever had.</p>
+                </div>
               </Link>
             </CardContent>
           </Card>

@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'InsightJournal | Reflect in Nature\'s Rhythm',
-  description: 'A serene sanctuary for your daily reflections and mental clarity.',
+  title: 'InsightJournal | Your Story, Redefined',
+  description: 'A cinematic sanctuary for reflection and growth.',
 };
 
 export default function RootLayout({
@@ -13,14 +13,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased bg-background text-foreground selection:bg-accent/30">
-        <div className="min-h-screen flex flex-col">
+      <body className="font-body antialiased">
+        <div className="starry-bg" />
+        <div className="min-h-screen flex flex-col relative z-10">
           {children}
         </div>
         <Toaster />

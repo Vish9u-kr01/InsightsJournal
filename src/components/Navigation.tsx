@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, PenLine, History, Sparkles, Leaf } from "lucide-react";
+import { LayoutDashboard, PenLine, History, Sparkles, Flame } from "lucide-react";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -11,29 +11,31 @@ export function Navigation() {
   const navItems = [
     { label: "Dashboard", href: "/", icon: LayoutDashboard },
     { label: "New Entry", href: "/journal/new", icon: PenLine },
-    { label: "History", href: "/journal/history", icon: History },
+    { label: "Timeline", href: "/journal/history", icon: History },
     { label: "Insights", href: "/journal/insights", icon: Sparkles },
   ];
 
   return (
-    <nav className="border-b bg-card/50 backdrop-blur-md sticky top-0 z-50">
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="p-2 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-            <Leaf className="w-5 h-5" />
+    <nav className="border-b border-white/5 bg-background/50 backdrop-blur-xl sticky top-0 z-50">
+      <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="p-2.5 rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/20 transition-transform group-hover:scale-110">
+            <Flame className="w-6 h-6" />
           </div>
-          <span className="font-headline text-xl font-bold tracking-tight text-primary">InsightJournal</span>
+          <span className="font-headline text-2xl font-extrabold tracking-tight text-white">
+            Insight<span className="text-primary">Journal</span>
+          </span>
         </Link>
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-2">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2",
+                "px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2.5",
                 pathname === item.href
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(255,60,60,0.1)]"
+                  : "text-muted-foreground hover:bg-white/5 hover:text-white"
               )}
             >
               <item.icon className="w-4 h-4" />

@@ -1,4 +1,4 @@
-# **App Name**: Veridia Journal
+# **App Name**:  InsightJournal AI
 
 ## Core Features:
 

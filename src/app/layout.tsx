@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Veridia Journal | Nature-Infused Introspection',
+  title: 'InsightJournal AI | Nature-Infused Introspection',
   description: 'A serene space for daily reflection and AI-powered mental insights.',
 };
 

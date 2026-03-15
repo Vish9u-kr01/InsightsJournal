@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -32,7 +31,7 @@ export default function Dashboard() {
         <section className="relative h-[300px] rounded-3xl overflow-hidden shadow-xl border bg-card">
           <Image
             src={heroImage?.imageUrl || "https://picsum.photos/seed/journal/1200/600"}
-            alt="Veridia Journal"
+            alt="InsightJournal AI"
             fill
             className="object-cover opacity-80"
             priority
@@ -40,7 +39,7 @@ export default function Dashboard() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 p-8 text-primary-foreground">
-            <h1 className="text-4xl md:text-5xl font-bold font-headline mb-2">Welcome to Veridia.</h1>
+            <h1 className="text-4xl md:text-5xl font-bold font-headline mb-2">Welcome to InsightJournal AI.</h1>
             <p className="text-lg opacity-90 max-w-lg">A tranquil space to capture your thoughts amidst the whispers of nature.</p>
           </div>
         </section>

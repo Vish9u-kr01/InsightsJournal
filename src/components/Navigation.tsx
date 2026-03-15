@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -23,7 +22,7 @@ export function Navigation() {
           <div className="p-2 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
             <Leaf className="w-5 h-5" />
           </div>
-          <span className="font-headline text-xl font-bold tracking-tight text-primary">Veridia</span>
+          <span className="font-headline text-xl font-bold tracking-tight text-primary">InsightJournal AI</span>
         </Link>
         <div className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (

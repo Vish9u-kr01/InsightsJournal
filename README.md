@@ -1,24 +1,26 @@
 # InsightJournal
 
-A cinematic, AI-powered sanctuary for reflection and growth. This application allows users to capture their thoughts in immersive environments and receive intelligent, emotional analysis of their journal entries.
+**Your thoughts, illuminated.** 
 
-## Features
+InsightJournal is a cinematic sanctuary for reflection. It transforms your daily entries into a meaningful map of your emotional journey using advanced AI.
 
-- **Immersive Environments**: Choose between Forest, Ocean, and Mountain ambiences while writing.
-- **AI Analysis**: Powered by Google Genkit and Gemini 2.5 Flash to identify emotions, extract keywords, and summarize reflections.
-- **Cinematic UI**: A modern dark theme with fluid gradients and glassmorphism.
-- **Personal Insights**: Visualize your emotional spectrum and recurring themes over time.
-- **Timeline**: A searchable history of all your past reflections.
+## ✨ Features
 
-## Tech Stack
+- **Immersive Environments**: Write in the Forest, Ocean, or Mountains.
+- **Deep Clarity**: AI-powered sentiment analysis and theme extraction.
+- **Cinematic UI**: A modern, high-contrast dark theme with fluid gradients.
+- **Your Timeline**: A beautiful, searchable history of your personal growth.
+- **Privacy First**: Secure, private, and built for your eyes only.
 
-- **Frontend**: Next.js 15 (App Router), TypeScript, Tailwind CSS
+## 🚀 Tech Stack
+
+- **Frontend**: Next.js 15, TypeScript, Tailwind CSS
 - **UI Components**: ShadCN UI, Lucide Icons
-- **Generative AI**: Google Genkit, Gemini 2.5 Flash
-- **Charts**: Recharts
-- **State Management**: LocalStorage (for prototyping)
+- **Generative AI**: Google Genkit & Gemini 2.5 Flash
+- **Analytics**: Recharts
+- **Storage**: LocalStorage (Prototype phase)
 
-## Getting Started
+## 🛠 Getting Started
 
 1. **Install dependencies**:
    ```bash
@@ -26,16 +28,11 @@ A cinematic, AI-powered sanctuary for reflection and growth. This application al
    ```
 
 2. **Set up Environment**:
-   Create a `.env` file and add your `GOOGLE_GENAI_API_KEY`.
+   Add your `GOOGLE_GENAI_API_KEY` to a `.env` file.
 
 3. **Run the development server**:
    ```bash
    npm run dev
    ```
 
-4. **Explore the AI**:
-   Navigate to `/journal/new` to start your first reflection.
-
-## Architecture
-
-For details on scaling, cost optimization, and security, please refer to [ARCHITECTURE.md](./ARCHITECTURE.md).
+For detailed technical decisions, see [ARCHITECTURE.md](./ARCHITECTURE.md).

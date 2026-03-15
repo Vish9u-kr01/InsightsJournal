@@ -1,40 +1,27 @@
 # Architecture & Design Decisions
 
-This document outlines the architectural considerations for scaling InsightJournal to a production-ready application.
+This document outlines the strategy for scaling InsightJournal to a production-ready global application.
 
-## 1. How would you scale this to 100k users?
+## 1. Scaling to 100k Users
+To support a large user base, we would transition from the current client-side prototype to a distributed serverless architecture:
+- **Serverless Hosting**: Use **Firebase App Hosting** or Google Cloud Run to automatically scale compute resources based on traffic.
+- **Global Database**: Migrate to **Cloud Firestore**. Its NoSQL structure and built-in sharding allow it to handle millions of concurrent users and real-time updates effortlessly.
+- **CDN Strategy**: Deploy static assets via a global CDN to minimize latency for users worldwide.
 
-To support 100k users, we would move beyond the current client-side prototyping phase:
+## 2. Reducing LLM Costs
+AI analysis is our primary operational expense. We optimize this by:
+- **Model Tiering**: Defaulting to **Gemini 2.5 Flash**. It offers the best performance-to-cost ratio for text analysis and summarization.
+- **Prompt Efficiency**: Engineering concise system instructions to minimize input token counts.
+- **Batch Processing**: For features like "Weekly Summaries," we batch multiple entries into a single LLM call.
 
-- **Serverless Backend**: Leverage **Firebase App Hosting** or Google Cloud Run. These services automatically scale instances based on incoming traffic, handling spikes seamlessly without manual intervention.
-- **Scalable Database**: Migrate from LocalStorage to **Cloud Firestore**. Firestore is a NoSQL document database built for global scale, supporting millions of concurrent connections and providing real-time synchronization.
-- **Global Content Delivery**: Use a CDN (provided by Firebase/Vercel) to serve static assets (images, scripts, styles) from edge locations closer to the user, reducing latency.
-- **Load Balancing**: Implement global load balancing to distribute traffic across multiple regions if necessary.
-- **Database Optimization**: Implement proper indexing and pagination for the "Timeline" view to ensure performance remains high even as users accumulate thousands of entries.
+## 3. Caching Repeated Analysis
+To prevent redundant API calls for identical or near-identical content:
+- **Result Hashing**: Generate a unique hash for every entry. If the same content is submitted again, we retrieve the analysis from a **Redis** or **Firestore** cache.
+- **TTL Policies**: Implement "Time-To-Live" for insights to ensure users occasionally get fresh perspectives as the AI models evolve.
 
-## 2. How would you reduce LLM cost?
-
-LLM API calls are the most significant recurring cost. We can optimize this by:
-
-- **Model Selection**: Use **Gemini 2.5 Flash** for most tasks. It is significantly cheaper and faster than "Pro" models while remaining highly capable for sentiment analysis and summarization.
-- **Prompt Engineering**: Optimize system prompts to be concise, reducing input tokens. Use few-shot prompting to ensure the model returns structured data correctly the first time, preventing expensive retries.
-- **Output Token Limiting**: Set strict limits on the maximum number of tokens generated for summaries and keywords.
-- **Batching**: For non-real-time features (like weekly insights), batch multiple entries into a single LLM request.
-
-## 3. How would you cache repeated analysis?
-
-Caching is essential to prevent redundant LLM calls:
-
-- **Content Hashing**: Before sending an entry to the AI, generate a unique hash (e.g., SHA-256) of the text content.
-- **Lookup Table**: Store analysis results in a cache (e.g., **Redis** or a dedicated Firestore collection) keyed by the content hash.
-- **Semantic Caching**: For very similar but not identical entries, use vector embeddings to find "near-matches" in the cache to decide if a new analysis is actually needed.
-
-## 4. How would you protect sensitive journal data?
-
-Journal entries are highly personal. Security is paramount:
-
-- **Authentication**: Use **Firebase Authentication** to manage user identities with support for MFA.
-- **Authorization**: Implement **Firestore Security Rules** to ensure that users can only read/write their own data. No user should ever be able to access another person's document ID.
-- **Encryption at Rest & Transit**: Ensure all data is encrypted using industry-standard AES-256 at rest (provided by Google Cloud) and TLS 1.3 in transit.
-- **End-to-End Encryption (E2EE)**: For maximum privacy, implement client-side encryption where entries are encrypted with a user-owned key before being sent to the server. The server (and the AI) would only see the plaintext during the analysis phase (using a Secure Enclave or TEE), while the stored version remains unreadable even to database administrators.
-- **Data Deletion**: Provide a clear "Right to be Forgotten" feature that permanently wipes all user data and cached analysis upon request.
+## 4. Protecting Sensitive Journal Data
+Privacy is the core of InsightJournal. Security measures include:
+- **Robust Auth**: **Firebase Authentication** with Multi-Factor Authentication (MFA).
+- **Granular Rules**: **Firestore Security Rules** ensuring that data is physically restricted to the authenticated owner.
+- **Encryption at Rest**: All data is encrypted using AES-256 on Google Cloud's infrastructure.
+- **E2EE (Future Path)**: Implement client-side encryption where the "master key" never leaves the user's device, ensuring even the service provider cannot read the journal plaintext.
